@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<title>Brain2Key Typing Assessment</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#14262b;--mute:#5b6f73;--line:#cfdcd9;--teal:#0f766e;--amber:#f2a900;--bad:#c2410c;--good:#15803d;--onteal:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a1d;--card:#16282c;--ink:#e6f0ee;--mute:#92aaae;--line:#2b4247;--teal:#2dd4bf;--amber:#fbbf24;--bad:#fb923c;--good:#4ade80;--onteal:#0e1a1d}}
+:root[data-theme="dark"]{--bg:#0e1a1d;--card:#16282c;--ink:#e6f0ee;--mute:#92aaae;--line:#2b4247;--teal:#2dd4bf;--amber:#fbbf24;--bad:#fb923c;--good:#4ade80;--onteal:#0e1a1d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Tamil",system-ui,sans-serif;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:0}
+.tag{color:var(--mute);margin:2px 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
+input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.seg{display:flex;gap:8px;margin:4px 0 0}
+.seg button{flex:1}
+button{font:inherit;font-weight:600;padding:11px 16px;border-radius:10px;border:1px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer}
+button.on,button.primary{background:var(--teal);color:var(--onteal)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.tests{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.tests button{text-align:left;padding:12px}
+.tests small{display:block;font-weight:400;color:var(--mute)}
+.tests .done small{color:var(--good);font-weight:600}
+.stats{display:flex;gap:18px;font-family:"JetBrains Mono",monospace;font-weight:700;margin-bottom:10px;flex-wrap:wrap}
+.timer{font-size:2rem;color:var(--amber)}
+.words{font-family:"JetBrains Mono",monospace;font-size:1.35rem;line-height:2.1;height:7.4rem;overflow:hidden;border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:var(--bg);position:relative}
+.w{display:inline-block;margin-right:.9rem;padding:0 4px;border-radius:5px}
+.w.cur{background:color-mix(in srgb,var(--amber) 28%,transparent)}
+.w.ok{color:var(--good)}.w.no{color:var(--bad);text-decoration:line-through}
+.c-ok{color:var(--good)}.c-no{color:var(--bad)}
+#typebox{margin-top:12px;font-family:"JetBrains Mono",monospace;font-size:1.3rem}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:12px 0}
+.big div{background:var(--bg);border-radius:10px;padding:12px;text-align:center}
+.big b{display:block;font-size:1.7rem;font-family:"JetBrains Mono",monospace}
+.big span{color:var(--mute);font-size:.85rem}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center}
+th:first-child,td:first-child{text-align:left}
+.up{color:var(--good);font-weight:700}.down{color:var(--bad);font-weight:700}
+.hide{display:none}
+.hint{color:var(--mute);font-size:.9rem}
+.note{color:var(--mute);font-size:.85rem;margin-top:10px}
+@media print{button,.noprint{display:none!important}body{background:#fff;color:#000}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>Brain2Key Typing Assessment</h1>
+<p class="tag">Master Your Mind. Think Smart. Type Smart.</p>
+
+<section id="menu">
+  <div class="card">
+    <div class="row">
+      <div><label for="sn">மாணவர் பெயர் / Student name</label><input type="text" id="sn" autocomplete="off"></div>
+      <div><label for="cl">வகுப்பு / Class</label><input type="text" id="cl" autocomplete="off"></div>
+      <div><label for="sc">பள்ளி / School</label><input type="text" id="sc" autocomplete="off"></div>
+      <div><label for="ct">தொடர்பு எண் / Contact number</label><input type="text" id="ct" inputmode="tel" autocomplete="off"></div>
+    </div>
+    <label style="margin-top:14px">எந்த Assessment? / Which assessment?</label>
+    <div class="seg"><button id="bpre" class="on">Pre-Assessment (Day 3)</button><button id="bfin">Final Assessment (Day 15)</button></div>
+    <label style="margin-top:14px">Test தேர்வு செய்யவும் (ஒவ்வொன்றும் 1 நிமிடம்)</label>
+    <div class="tests" id="tests"></div>
+    <p class="hint">Pre மற்றும் Final இரண்டிலும் அதே Test A, B, C, அதே timer, அதே correction rule (Backspace அனுமதி) பயன்படுத்தவும்.</p>
+  </div>
+  <button class="primary" id="brep">Pre vs Final Report பார்க்க</button>
+</section>
+
+<section id="run" class="hide">
+  <div class="card">
+    <div class="stats"><span class="timer" id="tm">60</span><span id="lw"></span></div>
+    <div class="words" id="words" aria-live="off"></div>
+    <input type="text" id="typebox" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="இங்கே type செய்யவும். Space அழுத்தினால் அடுத்த word.">
+    <p class="hint" id="rhint">முதல் key அழுத்தியதும் 60 வினாடி timer தொடங்கும்.</p>
+    <button id="quit">நிறுத்து / Back</button>
+  </div>
+</section>
+
+<section id="res" class="hide">
+  <div class="card">
+    <h2 id="rt" style="margin-top:0"></h2>
+    <div class="big" id="rbig"></div>
+    <button class="primary" id="rback">Menu-க்குத் திரும்பு</button>
+  </div>
+</section>
+
+<section id="rep" class="hide">
+  <div class="card">
+    <h2 style="margin-top:0">Pre vs Final Report</h2>
+    <p id="rwho" class="hint"></p>
+    <div class="scroll" id="rtable"></div>
+    <p class="note">WPM = (சரியான characters ÷ 5) ÷ நிமிடங்கள் &nbsp;|&nbsp; Accuracy % = (சரியான characters ÷ type செய்த மொத்த characters) × 100</p>
+    <p class="note noprint">PDF-ஆகச் சேமிக்க, artifact-ன் Export → PDF பயன்படுத்தவும். Results இந்த device-ன் browser-ல் மட்டும் சேமிக்கப்படும்; மாணவர் பெயர் இரண்டு முறையும் ஒரே மாதிரி இருக்க வேண்டும்.</p>
+    <button class="primary noprint" id="repback">Menu-க்குத் திரும்பு</button>
+  </div>
+</section>
+</main>
+
+<script>
+var TESTS={
+A:{name:"Test A",sub:"3-letter",w:"cat dog sun pen bag hat cup fan bus red box map key run sit top hot fun leg arm big egg day sky win bed car net jam fox".split(" ")},
+B:{name:"Test B",sub:"4-letter",w:"book tree fish milk hand ball game rain star home time good help play jump kind blue bird door wind cake park fast slow work food moon desk team read".split(" ")},
+C:{name:"Test C",sub:"5-letter",w:"apple mango table chair green water smile happy light plant bread house dream learn smart brain heart mouse river clock fruit paper plane world music focus quick clean teach start".split(" ")}
+};
+var $=function(i){return document.getElementById(i)};
+var phase="pre",cur=null,mem={};
+function show(id){["menu","run","res","rep"].forEach(function(s){$(s).classList.toggle("hide",s!==id)})}
+function key(){return "b2k:"+($("sn").value.trim().toLowerCase().replace(/\s+/g," ")||"")}
+function load(){var k=key();if(!k.slice(4))return {};try{var v=localStorage.getItem(k);if(v)return JSON.parse(v)}catch(e){}return mem[k]||{}}
+function save(d){var k=key();mem[k]=d;try{localStorage.setItem(k,JSON.stringify(d))}catch(e){}}
+function drawMenu(){
+  $("bpre").classList.toggle("on",phase==="pre");$("bfin").classList.toggle("on",phase==="fin");
+  var d=load(),h="";
+  ["A","B","C"].forEach(function(t){
+    var r=d[phase+t];
+    h+='<button data-t="'+t+'" class="'+(r?"done":"")+'">'+TESTS[t].name+'<small>'+TESTS[t].sub+(r?' · '+r.wpm+' WPM · '+r.acc+'%':'')+'</small></button>';
+  });
+  $("tests").innerHTML=h;
+}
+$("bpre").onclick=function(){phase="pre";drawMenu()};
+$("bfin").onclick=function(){phase="fin";drawMenu()};
+$("sn").oninput=drawMenu;
+$("tests").onclick=function(e){var b=e.target.closest("button");if(b)start(b.dataset.t)};
+$("brep").onclick=report;
+$("repback").onclick=function(){show("menu");drawMenu()};
+$("rback").onclick=function(){show("menu");drawMenu()};
+$("quit").onclick=function(){stop();show("menu");drawMenu()};
+
+function start(t){
+  if(!$("sn").value.trim()){$("sn").focus();$("sn").placeholder="முதலில் பெயர் உள்ளிடவும்";return}
+  var list=[];while(list.length<90)list=list.concat(TESTS[t].w);
+  cur={t:t,list:list,i:0,typed:0,correct:0,words:0,started:false,left:60,iv:null,done:false};
+  $("words").innerHTML=list.map(function(w,i){return '<span class="w" id="w'+i+'">'+w+'</span>'}).join(" ");
+  $("typebox").value="";$("tm").textContent="60";$("lw").textContent=TESTS[t].name+" · "+TESTS[t].sub;
+  $("rhint").textContent="முதல் key அழுத்தியதும் 60 வினாடி timer தொடங்கும்.";
+  show("run");mark();$("typebox").disabled=false;$("typebox").focus();
+}
+function mark(){
+  if(!cur)return;var w=$("w"+cur.i);if(!w)return;
+  var target=cur.list[cur.i],v=$("typebox").value,h="";
+  for(var k=0;k<target.length;k++){
+    var c=k<v.length?(v[k]===target[k]?"c-ok":"c-no"):"";
+    h+='<span class="'+c+'">'+target[k]+'</span>';
+  }
+  w.innerHTML=h;w.classList.add("cur");
+  $("words").scrollTop=Math.max(0,w.offsetTop-$("words").offsetTop-40);
+}
+function commit(v){
+  var target=cur.list[cur.i],ok=0;
+  for(var k=0;k<v.length;k++)if(v[k]===target[k])ok++;
+  cur.typed+=v.length;cur.correct+=ok;
+  var good=(v===target);if(good)cur.words++;
+  var w=$("w"+cur.i);w.classList.remove("cur");w.classList.add(good?"ok":"no");w.textContent=target;
+}
+$("typebox").oninput=function(){
+  if(!cur||cur.done)return;
+  var v=this.value;
+  if(!cur.started&&v.trim()){cur.started=true;$("rhint").textContent="Accuracy முதலில், speed பிறகு.";
+    cur.iv=setInterval(function(){cur.left--;$("tm").textContent=cur.left;if(cur.left<=0)finish()},1000)}
+  if(v.indexOf(" ")>-1){
+    var word=v.split(" ")[0];this.value="";
+    if(word.length){commit(word);cur.i++}
+    mark();return;
+  }
+  mark();
+};
+function stop(){if(cur&&cur.iv)clearInterval(cur.iv);if(cur)cur.done=true}
+function finish(){
+  stop();var v=$("typebox").value.trim();
+  if(v){commit(v)}
+  $("typebox").disabled=true;
+  var typed=cur.typed,cor=cur.correct,
+  r={wpm:Math.round((cor/5)/1*10)/10,acc:typed?Math.round(cor/typed*1000)/10:0,correct:cor,typed:typed,errors:typed-cor,words:cur.words};
+  var d=load();d[phase+cur.t]=r;
+  d.name=$("sn").value.trim();d.cls=$("cl").value.trim();d.school=$("sc").value.trim();d.contact=$("ct").value.trim();
+  save(d);
+  $("rt").textContent=(phase==="pre"?"Pre-Assessment":"Final Assessment")+" · "+TESTS[cur.t].name+" ("+TESTS[cur.t].sub+")";
+  $("rbig").innerHTML=[["WPM",r.wpm],["Accuracy",r.acc+"%"],["Errors",r.errors],["சரியான words",r.words],["Characters",r.correct+" / "+r.typed]].map(function(x){return '<div><b>'+x[1]+'</b><span>'+x[0]+'</span></div>'}).join("");
+  show("res");
+}
+function avg(d,p,f){var a=[];["A","B","C"].forEach(function(t){if(d[p+t])a.push(d[p+t][f])});
+  return a.length===3?Math.round(a.reduce(function(x,y){return x+y},0)/3*10)/10:null}
+function cell(v,u){return v===null||v===undefined?"–":v+(u||"")}
+function delta(a,b,u,lowerBetter){
+  if(a===null||b===null||a===undefined||b===undefined)return "–";
+  var x=Math.round((b-a)*10)/10,good=lowerBetter?x<0:x>0;
+  return '<span class="'+(x===0?"":good?"up":"down")+'">'+(x>0?"+":"")+x+(u||"")+'</span>';
+}
+function report(){
+  var d=load();
+  if(!$("sn").value.trim()){$("sn").focus();return}
+  $("rwho").textContent=($("sn").value.trim())+($("cl").value.trim()?" · "+$("cl").value.trim():"")+($("sc").value.trim()?" · "+$("sc").value.trim():"")+($("ct").value.trim()?" · "+$("ct").value.trim():"");
+  var rows="";
+  ["A","B","C"].forEach(function(t){
+    var p=d["pre"+t],f=d["fin"+t];
+    rows+="<tr><td>"+TESTS[t].name+" ("+TESTS[t].sub+")</td><td>"+cell(p&&p.wpm)+"</td><td>"+cell(f&&f.wpm)+"</td><td>"+delta(p&&p.wpm,f&&f.wpm)+"</td><td>"+cell(p&&p.acc,"%")+"</td><td>"+cell(f&&f.acc,"%")+"</td><td>"+delta(p&&p.acc,f&&f.acc,"%")+"</td><td>"+cell(p&&p.errors)+"</td><td>"+cell(f&&f.errors)+"</td></tr>";
+  });
+  var pw=avg(d,"pre","wpm"),fw=avg(d,"fin","wpm"),pa=avg(d,"pre","acc"),fa=avg(d,"fin","acc"),pe=avg(d,"pre","errors"),fe=avg(d,"fin","errors");
+  rows+="<tr style='font-weight:700'><td>சராசரி / Average</td><td>"+cell(pw)+"</td><td>"+cell(fw)+"</td><td>"+delta(pw,fw)+"</td><td>"+cell(pa,"%")+"</td><td>"+cell(fa,"%")+"</td><td>"+delta(pa,fa,"%")+"</td><td>"+cell(pe)+"</td><td>"+cell(fe)+"</td></tr>";
+  $("rtable").innerHTML="<table><thead><tr><th>Test</th><th>Pre WPM</th><th>Final WPM</th><th>மாற்றம்</th><th>Pre Acc</th><th>Final Acc</th><th>மாற்றம்</th><th>Pre Errors</th><th>Final Errors</th></tr></thead><tbody>"+rows+"</tbody></table>";
+  show("rep");
+}
+drawMenu();
+</script>
+</body>
+</html>
